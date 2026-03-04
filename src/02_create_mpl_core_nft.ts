@@ -81,7 +81,7 @@ const runTest = async () => {
 
   // 2. 转移
   console.log("\n--- 开始测试：转移 Core NFT ---");
-  const receiver = generateSigner(umi).publicKey;
+  const receiver = publicKey('FfwKCSDfeQvXPfApmTvmEEwiRZJpbe7uuRsFFZKhQ4RZ');
   console.log(`接收者地址: ${receiver}`);
   await transferCoreNft(umi, assetSigner.publicKey, receiver);
 
@@ -91,19 +91,7 @@ const runTest = async () => {
   console.log(`结果: ${asset.owner === receiver ? "成功" : "失败"}`);
 };
 
-// runTest().catch(console.error);
-
-
-const runTransfer = async () => {
-  const umi = await getUmi();
-  const assetAddress = publicKey("CDYkMdpcpmoG43KAGLubp7Ks2DJ1nEt89Aqsdad61QwG");
-  const receiver = publicKey('FfwKCSDfeQvXPfApmTvmEEwiRZJpbe7uuRsFFZKhQ4RZ');
-
-  await transferCoreNft(umi, assetAddress, receiver);
-  const asset = await fetchAssetV1(umi, assetAddress);
-  console.log(`转移验证：新所有者为 ${asset.owner}`);
-}
-runTransfer().catch(console.error);
+runTest().catch(console.error);
 
 /*
 钱包地址: CUQXQzjbfS1SBS2WrrMraDAXivQpgJD8bnKdDqXprKLV

@@ -20,7 +20,7 @@ async function createNFT() {
   const mint = generateSigner(umi);
 
   console.log("正在创建 Legacy NFT...");
-  console.log(`Mint 地址: ${mint.publicKey}`);
+  console.log(`Mint 地址: ${mint.publicKey}`);//7dHwsjSNqBboiJvsCbRVtXzvsoNcZEf4kcAjj1rKUeW8
 
   // 2. 发行 NFT (包含 Metadata 和 Master Edition)
   // 这是 Metaplex 的单交易封装，实际底层包含：
