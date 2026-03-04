@@ -5,9 +5,13 @@ import { mplCore } from '@metaplex-foundation/mpl-core';
 import { mplBubblegum } from '@metaplex-foundation/mpl-bubblegum';
 import { mplToolbox } from '@metaplex-foundation/mpl-toolbox';
 import fs from 'fs';
+import dotenv from 'dotenv';
 
-export const getUmi = async (rpcUrl: string = 'https://devnet.helius-rpc.com/?api-key=2a2801e6-9c17-4688-a8d1-ef5d6f6b1bbd') => {
-  const umi = createUmi(rpcUrl)
+dotenv.config();
+
+export const getUmi = async (rpcUrl?: string) => {
+  const url = rpcUrl || process.env.HeliusAPI || 'https://api.devnet.solana.com';
+  const umi = createUmi(url)
     .use(mplTokenMetadata())
     .use(mplCore())
     .use(mplBubblegum())
