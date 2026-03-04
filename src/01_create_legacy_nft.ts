@@ -35,7 +35,7 @@ async function createNFT() {
       tokenStandard: TokenStandard.NonFungible, // 显式定义为非同质化代币
     }).sendAndConfirm(umi);
 
-    console.log("NFT 发行成功!");
+    console.log("NFT 发行成功!", result.signature.toString());
   } catch (error) {
     console.error("发行失败:", error);
   }
