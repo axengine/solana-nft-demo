@@ -3,12 +3,14 @@ import { createUmi } from '@metaplex-foundation/umi-bundle-defaults';
 import { keypairIdentity, createSignerFromKeypair } from '@metaplex-foundation/umi';
 import { mplTokenMetadata } from '@metaplex-foundation/mpl-token-metadata';
 import { mplCore } from '@metaplex-foundation/mpl-core';
+import { mplBubblegum } from '@metaplex-foundation/mpl-bubblegum';
 import fs from 'fs';
 
 export const getUmi = async (rpcUrl: string = 'https://devnet.helius-rpc.com/?api-key=2a2801e6-9c17-4688-a8d1-ef5d6f6b1bbd') => {
   const umi = createUmi(rpcUrl)
-    .use(mplTokenMetadata())
-    .use(mplCore());
+    .use(mplTokenMetadata()) // legacy
+    .use(mplCore()) // for mpl core
+    .use(mplBubblegum());// for cNFT
 
   // 加载本地钱包
   const walletFile = '/Users/axe/.config/solana/id.json';
